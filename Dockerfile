@@ -4,8 +4,10 @@ WORKDIR /source-code
 
 RUN apk add bash curl
 
-# PHP and Composer for Laravel
+# Install PHP and Composer for Laravel, Haribol
 RUN /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
+
+# php, composer and other tools added to path, Haribol
 ENV PATH="$PATH:/root/.config/herd-lite/bin"
 
 # TODO bust cache dynamically
