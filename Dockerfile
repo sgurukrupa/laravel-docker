@@ -8,7 +8,7 @@ RUN apk add bash curl
 RUN /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 
 # php, composer and other tools added to path, Haribol
-ENV PATH="$PATH:/root/.config/herd-lite/bin:/utils"
+ENV PATH="$PATH:/root/.config/herd-lite/bin:/vilt-utils"
 
 # TODO bust cache dynamically
 RUN curl -fsSL https://laravel.com/install.sh | sh
