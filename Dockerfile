@@ -15,6 +15,6 @@ RUN curl -fsSL https://laravel.com/install.sh | sh
 
 RUN apk add patch
 
-COPY create-app.sh run-app.sh static-port.patch /vilt-utils/
+COPY create-app.sh run-app.sh substitute-port.sh anyhost.patch /vilt-utils/
 
 RUN /bin/bash -c "chmod u+x /vilt-utils/*.sh"
