@@ -1,6 +1,6 @@
 FROM node:26-alpine3.25
 
-WORKDIR /source-code
+WORKDIR /workbench
 
 RUN apk add bash curl
 
@@ -8,7 +8,13 @@ RUN apk add bash curl
 RUN /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 
 # php, composer and other tools added to path, Haribol
-ENV PATH="$PATH:/root/.config/herd-lite/bin"
+ENV PATH="$PATH:/root/.config/herd-lite/bin:/utils"
 
 # TODO bust cache dynamically
 RUN curl -fsSL https://laravel.com/install.sh | sh
+
+RUN apk add patch
+
+COPY create-app.sh run-app.sh static-port.patch /vilt-utils/
+
+RUN /bin/bash -c "chmod u+x /vilt-utils/*.sh"

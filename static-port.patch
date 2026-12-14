@@ -1,0 +1,38 @@
+diff --git a/composer.json b/composer.json
+index 54e261e..1f2e242 100644
+--- a/composer.json
++++ b/composer.json
+@@ -49,6 +49,11 @@
+             "npm install",
+             "npm run build"
+         ],
++        "dev-docker": [
++             "Composer\\Config::disableProcessTimeout",
++             "@php artisan serve --host 0.0.0.0 &",
++             "npm run dev"
++        ],
+         "dev": [
+             "Composer\\Config::disableProcessTimeout",
+             "@php artisan dev"
+diff --git a/vite.config.ts b/vite.config.ts
+index 4b01922..455dfd9 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -32,6 +32,17 @@ export default defineConfig({
+         }),
+     ]),
+     server: {
++        host: '0.0.0.0',
++        port: 5173,
++        strictPort: true,
++        origin: 'http://localhost:5173',
++        hmr: {
++            host: 'localhost',
++            clientPort: 5173,
++        },
++    cors: {
++        origin: ['http://localhost:8000'],
++    },
+         watch: {
+             ignored: [
+                 '**/.agents/**',
