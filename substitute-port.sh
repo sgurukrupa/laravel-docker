@@ -38,3 +38,7 @@ done
 sed -i \
     -e "s/{VITE-PORT}/$VITE_PORT/g" \
     -e "s/{PHP-PORT}/$PHP_PORT/g" /vilt-utils/anyhost.patch
+
+sed -i \
+    -E "s|APP_URL=http://localhost:[0-9]+|APP_URL=http://localhost:$PHP_PORT|g" \
+    .env

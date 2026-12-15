@@ -8,7 +8,7 @@ index 54e261e..1f2e242 100644
          ],
 +        "dev-docker": [
 +             "Composer\\Config::disableProcessTimeout",
-+             "@php artisan serve --host 0.0.0.0 --port {PHP-PORT} &",
++             "@php artisan serve --host 0.0.0.0 --port 8000 &",
 +             "npm run dev"
 +        ],
          "dev": [
@@ -23,7 +23,7 @@ index 4b01922..455dfd9 100644
      ]),
      server: {
 +        host: '0.0.0.0',
-+        port: {VITE-PORT},
++        port: 5173,
 +        strictPort: true,
 +        origin: 'http://localhost:{VITE-PORT}',
 +        hmr: {
