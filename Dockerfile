@@ -13,7 +13,7 @@ ENV PATH="$PATH:/root/.config/herd-lite/bin:/vilt-utils"
 # TODO bust cache dynamically
 RUN curl -fsSL https://laravel.com/install.sh | sh
 
-RUN apk add patch
+RUN apk add patch jq
 
 COPY create-app.sh run-app.sh substitute-port.sh anyhost.patch /vilt-utils/
 
