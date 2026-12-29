@@ -20,3 +20,11 @@ index 4b01922..455dfd9 100644
          watch: {
              ignored: [
                  '**/.agents/**',
+@@ -40,6 +51,7 @@
+                 '**/.junie/**',
+                 '**/vendor/**',
+             ],
++           usePolling: true,
+         },
+     },
+     lint: {
